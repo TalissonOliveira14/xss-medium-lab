@@ -16,6 +16,16 @@ O laboratório utiliza uma rede virtual isolada (`10.200.0.0/24`) conectando doi
 
 ## 2. Subir Ambiente na VM do Laboratório (Containernet)
 
+**Opção rápida (clonando direto deste repositório):**
+```bash
+git clone [https://github.com/TalissonOliveira14/xss-medium-lab.git](https://github.com/TalissonOliveira14/xss-medium-lab.git)
+cd xss-medium-lab
+sudo python3 xss_medium.py
+
+---
+
+## 3. Subir Ambiente na VM do Laboratório (Containernet)
+
 1. Crie o script da topologia no terminal da VM:
 
 ```bash
@@ -85,7 +95,7 @@ sleep 3 && sudo docker exec -d chuck firefox http://mysite.com
 
 ---
 
-## 3. Configuração do DVWA no Firefox
+## 4. Configuração do DVWA no Firefox
 
 1. Acesse `[http://mysite.com](http://mysite.com)` e faça login com **`admin`** / **`password`**.
 2. Role até o final da página, clique em **Create / Reset Database** e entre novamente com **`admin`** / **`password`**.
@@ -94,7 +104,7 @@ sleep 3 && sudo docker exec -d chuck firefox http://mysite.com
 
 ---
 
-## 4. Roteiro de Exploração ao Vivo (Payloads)
+## 5. Roteiro de Exploração ao Vivo (Payloads)
 
 ### Passo 1 — Comportamento Normal
 Envie uma entrada comum no campo *What's your name?* para demonstrar a reflexão do parâmetro `GET` (`?name=Talisson`):
@@ -132,7 +142,7 @@ http://mysite.com/vulnerabilities/xss_r/?name=<ScRiPt>alert(document.cookie)</Sc
 
 ---
 
-## 5. Mitigação Recomendada (OWASP)
+## 6. Mitigação Recomendada (OWASP)
 
 - **Output Encoding:** Substituir filtros manuais de *blacklist* por escapamento contextual no servidor usando `htmlspecialchars($_GET['name'], ENT_QUOTES, 'UTF-8')`.
 - **Proteção de Sessão:** Configurar a flag **`HttpOnly`** no cookie `PHPSESSID` para impedir leitura via `document.cookie`.
@@ -140,7 +150,7 @@ http://mysite.com/vulnerabilities/xss_r/?name=<ScRiPt>alert(document.cookie)</Sc
 
 ---
 
-## 6. Encerramento do Laboratório
+## 7. Encerramento do Laboratório
 
 - **No prompt `containernet>`:**
   ```text
