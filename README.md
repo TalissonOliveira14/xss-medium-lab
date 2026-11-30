@@ -20,6 +20,7 @@ O laboratório utiliza uma rede virtual isolada (`10.200.0.0/24`) conectando doi
 ```bash
 git clone [https://github.com/TalissonOliveira14/xss-medium-lab.git](https://github.com/TalissonOliveira14/xss-medium-lab.git)
 cd xss-medium-lab
+sudo docker rm -f mn.webserver mn.chuck; sudo mn -c
 sudo python3 xss_medium.py
 
 ---
